@@ -1,5 +1,6 @@
-// Schema for request & response validation
 const createUserSchema = {
+  tags: ['User'],
+  summary: 'Create a new user',
   body: {
     type: 'object',
     required: ['name', 'email', 'password'],
@@ -11,6 +12,7 @@ const createUserSchema = {
   },
   response: {
     201: {
+      description: 'User created successfully',
       type: 'object',
       properties: {
         id: { type: 'string' },
@@ -19,43 +21,68 @@ const createUserSchema = {
   },
 };
 
-async function userRouter(fastify, options) {
+async function userRouter(fastify) {
   const userCollection = fastify.mongo.db.collection('users');
 
-  // Create a new user
+  // Create user
   fastify.post(
     '/api/user',
     { schema: createUserSchema },
     async (request, reply) => {
       const { name, email, password } = request.body;
 
-      // ⚠️ Do NOT store plain passwords in production
-      // TODO: Hash password before saving
-      const result = await userCollection.insertOne({
-        name,
-        email,
-        password,
-      });
+      // ⚠️ Plain text password (learning purpose only)
+      const result = await userCollection.insertOne({ name, email, password });
 
       reply.code(201);
       return { id: result.insertedId };
     }
   );
 
-  // Get all users or search by name
-  fastify.get('/api/user', async (request) => {
-    const { q } = request.query;
+  // Get users (with optional search)
+  fastify.get(
+    '/api/user',
+    {
+      schema: {
+        tags: ['User'],
+        summary: 'Get all users or search by name',
+        querystring: {
+          type: 'object',
+          properties: {
+            q: { type: 'string' },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { q } = request.query;
 
-    const query = q ? { name: { $regex: q, $options: 'i' } } : {};
+      const query = q ? { name: { $regex: q, $options: 'i' } } : {};
 
-    return userCollection.find(query).toArray();
-  });
+      return userCollection.find(query).toArray();
+    }
+  );
 
-  // Get single user by ID
-  fastify.get('/api/user/:id', async (request) => {
-    const id = new fastify.mongo.ObjectId(request.params.id);
-    return userCollection.findOne({ _id: id });
-  });
+  // Get user by ID
+  fastify.get(
+    '/api/user/:id',
+    {
+      schema: {
+        tags: ['User'],
+        summary: 'Get user by ID',
+        params: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const id = new fastify.mongo.ObjectId(request.params.id);
+      return userCollection.findOne({ _id: id });
+    }
+  );
 }
 
 export default userRouter;
