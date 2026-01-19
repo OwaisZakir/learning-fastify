@@ -5,6 +5,8 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-NoSQL-green?logo=mongodb)
 ![License](https://img.shields.io/badge/License-ISC-lightgrey)
 ![Status](https://img.shields.io/badge/Status-Learning%20Project-yellow)
+![Swagger](https://img.shields.io/badge/API-Swagger-green?logo=swagger)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-blue)
 
 A **Fastify + MongoDB** learning project focused on building clean, fast, and scalable REST APIs.  
 This repository is part of my backend learning journey using modern Node.js tools.
@@ -19,18 +21,20 @@ This repository is part of my backend learning journey using modern Node.js tool
 - 📦 Modular route structure
 - 🔍 Simple CRUD APIs for users
 - ♻️ Auto-reload during development with Nodemon
+- 📘 Interactive API documentation using Swagger (OpenAPI)
 
 ---
 
 ## 🧰 Tech Stack
 
-| Technology           | Description                       |
-| -------------------- | --------------------------------- |
-| **Node.js**          | JavaScript runtime                |
-| **Fastify**          | Fast & low-overhead web framework |
-| **MongoDB**          | NoSQL database                    |
-| **@fastify/mongodb** | MongoDB plugin for Fastify        |
-| **Nodemon**          | Development auto-restart tool     |
+| Technology            | Description                       |
+| --------------------- | --------------------------------- |
+| **Node.js**           | JavaScript runtime                |
+| **Fastify**           | Fast & low-overhead web framework |
+| **MongoDB**           | NoSQL database                    |
+| **@fastify/mongodb**  | MongoDB plugin for Fastify        |
+| **Swagger (OpenAPI)** | API documentation                 |
+| **Nodemon**           | Development auto-restart tool     |
 
 ---
 
@@ -94,7 +98,25 @@ http://localhost:3000
 
 ---
 
-## 📌 API Documentation
+## 📘 Swagger API Documentation
+
+Interactive API documentation is available via **Swagger UI**.
+
+### 🔗 Swagger UI URL
+
+```
+http://localhost:3000/docs
+```
+
+### 🧪 You can:
+
+- View all available endpoints
+- Inspect request & response schemas
+- Test APIs directly from the browser
+
+---
+
+## 📌 API Endpoints
 
 ### 🟢 Health Check
 
@@ -113,8 +135,6 @@ Response:
 ### ➕ Create User
 
 **POST** `/api/user`
-
-Request Body:
 
 ```json
 {
@@ -146,7 +166,7 @@ Request Body:
 
 ## ⚠️ Security Notice
 
-- Passwords are stored as **plain text** in this project
+- Passwords are stored as **plain text**
 - This is **ONLY for learning purposes**
 - In real-world applications:
   - Hash passwords using **bcrypt**
@@ -159,10 +179,10 @@ Request Body:
 
 - [ ] Password hashing with bcrypt
 - [ ] JWT authentication
-- [ ] Swagger / OpenAPI documentation
+- [ ] Swagger security (JWT auth)
 - [ ] Controller & service layer
-- [ ] Error handling middleware
-- [ ] Unit testing
+- [ ] Centralized error handling
+- [ ] Unit & integration testing
 
 ---
 

@@ -1,16 +1,32 @@
 import Fastify from 'fastify';
 import fastifyMongodb from '@fastify/mongodb';
+import swagger from '@fastify/swagger';
+import swaggerUI from '@fastify/swagger-ui';
 import userRouter from './src/routes/user.js';
 
-// Create Fastify instance with logger enabled
 const fastify = Fastify({
   logger: true,
 });
 
-// Register MongoDB plugin
+// Swagger setup
+await fastify.register(swagger, {
+  openapi: {
+    info: {
+      title: 'Learning Fastify API',
+      description: 'Fastify + MongoDB learning project',
+      version: '1.0.0',
+    },
+  },
+});
+
+await fastify.register(swaggerUI, {
+  routePrefix: '/docs',
+});
+
+// MongoDB connection
 fastify.register(fastifyMongodb, {
   forceClose: true,
-  url: process.env.MONGODB_URI || 'mongodb://localhost:27017/auth-service',
+  url: process.env.MONGODB_URI || 'mongodb://localhost:27017/learning_fastify',
 });
 
 // Root route
@@ -18,7 +34,7 @@ fastify.get('/', async () => {
   return { message: 'Welcome To Auth Service!' };
 });
 
-// Register user routes
+// Register routes
 fastify.register(userRouter);
 
 // Start server
@@ -28,8 +44,9 @@ const startServer = async () => {
   try {
     await fastify.listen({ port: PORT });
     fastify.log.info(`Server running on port ${PORT}`);
-  } catch (error) {
-    fastify.log.error(error);
+    fastify.log.info(`Swagger docs at http://localhost:${PORT}/docs`);
+  } catch (err) {
+    fastify.log.error(err);
     process.exit(1);
   }
 };
