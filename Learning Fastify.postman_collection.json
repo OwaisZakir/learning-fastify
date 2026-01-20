@@ -1,0 +1,134 @@
+{
+  "info": {
+    "_postman_id": "08bac957-816a-4047-abb1-9ff57d5c1b1a",
+    "name": "Learning Fastify",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46552178"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Chacha Choudry\",\r\n    \"email\": \"chacha@example.com\",\r\n    \"password\": \"password\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/user",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Users",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/user",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "user"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "chacha",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/user/696e7d640e0f9e396b8aa7ea",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "696e7d640e0f9e396b8aa7ea"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "upload",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "841a4b4a-e88b-4539-aab3-f97c974941b7",
+              "src": "/C:/Users/BRC/Downloads/108973main_image_feature_271_ajhfull.webp"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/upload",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
