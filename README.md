@@ -8,7 +8,7 @@
 ![Swagger](https://img.shields.io/badge/API-Swagger-green?logo=swagger)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-blue)
 
-A **Fastify + MongoDB** learning project focused on building clean, fast, and scalable REST APIs.  
+A **Fastify + MongoDB learning project** focused on understanding Fastify core concepts such as **hooks, schemas, plugins, and request lifecycle**.  
 This repository is part of my backend learning journey using modern Node.js tools.
 
 ---
@@ -18,8 +18,10 @@ This repository is part of my backend learning journey using modern Node.js tool
 - ⚡ Fastify server with logging enabled
 - 🍃 MongoDB integration using `@fastify/mongodb`
 - ✅ Request & response validation using schemas
+- 🔐 Authentication using `preHandler` hooks (learning demo)
 - 📦 Modular route structure
 - 🔍 Simple CRUD APIs for users
+- 📤 File upload using `@fastify/multipart`
 - ♻️ Auto-reload during development with Nodemon
 - 📘 Interactive API documentation using Swagger (OpenAPI)
 
@@ -40,18 +42,17 @@ This repository is part of my backend learning journey using modern Node.js tool
 
 ## 📂 Project Structure
 
-```
-
+```txt
 learning-fastify/
 ├── server.js
 ├── src/
+│   ├── hooks/
+│   │   └── authHandler.js
 │   └── routes/
 │       └── user.js
-├── .env
 ├── .env.example
 ├── package.json
 └── README.md
-
 ```
 
 ---
@@ -102,13 +103,11 @@ http://localhost:3000
 
 Interactive API documentation is available via **Swagger UI**.
 
-### 🔗 Swagger UI URL
-
 ```
 http://localhost:3000/docs
 ```
 
-### 🧪 You can:
+You can:
 
 - View all available endpoints
 - Inspect request & response schemas
@@ -121,8 +120,6 @@ http://localhost:3000/docs
 ### 🟢 Health Check
 
 **GET** `/`
-
-Response:
 
 ```json
 {
@@ -158,20 +155,41 @@ Response:
 
 ---
 
-### 👤 Get User by ID
+### 👤 Get User by ID (Protected)
 
 **GET** `/api/user/:id`
+
+---
+
+### 📤 Upload File
+
+**POST** `/api/upload`
+
+---
+
+## 📚 What I Learned
+
+- Fastify request lifecycle and hooks (`preHandler`)
+- Difference between Fastify hooks and Express middleware
+- Schema-based validation (body, params, query)
+- MongoDB CRUD operations
+- File uploads using `@fastify/multipart`
+- Swagger (OpenAPI) integration
+- Error handling patterns in Fastify
 
 ---
 
 ## ⚠️ Security Notice
 
 - Passwords are stored as **plain text**
-- This is **ONLY for learning purposes**
-- In real-world applications:
-  - Hash passwords using **bcrypt**
-  - Add authentication (JWT)
-  - Validate inputs more strictly
+- Authentication uses a **dummy token validator**
+- This project is **ONLY for learning purposes**
+
+In real-world applications:
+
+- Hash passwords using **bcrypt**
+- Use **JWT authentication**
+- Add role-based access control
 
 ---
 

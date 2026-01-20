@@ -8,7 +8,9 @@ const fastify = Fastify({
   logger: true,
 });
 
-// Swagger setup
+/**
+ * Swagger (OpenAPI) setup
+ */
 await fastify.register(swagger, {
   openapi: {
     info: {
@@ -23,21 +25,29 @@ await fastify.register(swaggerUI, {
   routePrefix: '/docs',
 });
 
-// MongoDB connection
+/**
+ * MongoDB connection
+ */
 fastify.register(fastifyMongodb, {
   forceClose: true,
   url: process.env.MONGODB_URI || 'mongodb://localhost:27017/learning_fastify',
 });
 
-// Root route
+/**
+ * Root route
+ */
 fastify.get('/', async () => {
   return { message: 'Welcome To Auth Service!' };
 });
 
-// Register routes
+/**
+ * Register routes
+ */
 fastify.register(userRouter);
 
-// Start server
+/**
+ * Start server
+ */
 const startServer = async () => {
   const PORT = process.env.PORT || 3000;
 

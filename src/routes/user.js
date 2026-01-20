@@ -1,3 +1,11 @@
+import { pipeline } from 'node:stream/promises';
+import fs from 'node:fs';
+import fastifyMultipart from '@fastify/multipart';
+import { authHandler } from '../hooks/authHandler.js';
+
+/**
+ * Schema for creating a user
+ */
 const createUserSchema = {
   tags: ['User'],
   summary: 'Create a new user',
@@ -22,9 +30,21 @@ const createUserSchema = {
 };
 
 async function userRouter(fastify) {
+  /**
+   * Register multipart plugin for file uploads
+   */
+  fastify.register(fastifyMultipart, {
+    limits: {
+      fileSize: 1_000_000, // 1MB
+      files: 1,
+    },
+  });
+
   const userCollection = fastify.mongo.db.collection('users');
 
-  // Create user
+  // ------------------------
+  // Create User
+  // ------------------------
   fastify.post(
     '/api/user',
     { schema: createUserSchema },
@@ -32,14 +52,20 @@ async function userRouter(fastify) {
       const { name, email, password } = request.body;
 
       // ⚠️ Plain text password (learning purpose only)
-      const result = await userCollection.insertOne({ name, email, password });
+      const result = await userCollection.insertOne({
+        name,
+        email,
+        password,
+      });
 
       reply.code(201);
       return { id: result.insertedId };
     }
   );
 
-  // Get users (with optional search)
+  // ------------------------
+  // Get All Users / Search
+  // ------------------------
   fastify.get(
     '/api/user',
     {
@@ -56,20 +82,22 @@ async function userRouter(fastify) {
     },
     async (request) => {
       const { q } = request.query;
-
       const query = q ? { name: { $regex: q, $options: 'i' } } : {};
 
       return userCollection.find(query).toArray();
     }
   );
 
-  // Get user by ID
+  // ------------------------
+  // Get User by ID (Protected)
+  // ------------------------
   fastify.get(
     '/api/user/:id',
     {
+      preHandler: authHandler,
       schema: {
         tags: ['User'],
-        summary: 'Get user by ID',
+        summary: 'Get user by ID (Protected)',
         params: {
           type: 'object',
           properties: {
@@ -79,10 +107,30 @@ async function userRouter(fastify) {
       },
     },
     async (request) => {
+      // User info added by authHandler
+      console.log('Authenticated user:', request.user);
+
       const id = new fastify.mongo.ObjectId(request.params.id);
       return userCollection.findOne({ _id: id });
     }
   );
+
+  // ------------------------
+  // File Upload
+  // ------------------------
+  fastify.post('/api/upload', async (request) => {
+    const data = await request.file();
+
+    await pipeline(
+      data.file,
+      fs.createWriteStream(`public/upload/${data.filename}`)
+    );
+
+    return {
+      message: 'File uploaded successfully',
+      filename: data.filename,
+    };
+  });
 }
 
 export default userRouter;
